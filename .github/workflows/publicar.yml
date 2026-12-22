@@ -17,10 +17,10 @@ on:
       modo:
         description: "revisar = solo revisa las semanas activas · vista = genera vista previa · probar = prueba el permiso de Instagram sin publicar · normal = publica lo de hoy"
         type: choice
-        options: [revisar, vista, probar, ensayo, normal]
+        options: [revisar, vista, probar, ensayo, atrasado, normal]
         default: revisar
       fecha:
-        description: "Solo para ensayo: fecha AAAA-MM-DD cuyos posts se suben a Instagram SIN publicarse"
+        description: "ensayo: fecha AAAA-MM-DD que se sube SIN publicarse · atrasado: fecha AAAA-MM-DD que se publica AHORA"
         required: false
         default: ""
       semana:
@@ -83,7 +83,7 @@ jobs:
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" vista
 
   publicar:
-    if: github.event_name == 'schedule' || inputs.modo == 'normal' || inputs.modo == 'probar' || inputs.modo == 'ensayo'
+    if: github.event_name == 'schedule' || inputs.modo == 'normal' || inputs.modo == 'probar' || inputs.modo == 'ensayo' || inputs.modo == 'atrasado'
     runs-on: ubuntu-latest
     timeout-minutes: 200
     environment:
@@ -96,6 +96,8 @@ jobs:
       CLAVE_TOKEN: ${{ secrets.CLAVE_TOKEN }}
       ENSAYO: ${{ inputs.modo == 'ensayo' }}
       FECHA_ENSAYO: ${{ inputs.fecha }}
+      ATRASADO: ${{ inputs.modo == 'atrasado' }}
+      FECHA_ATRASADA: ${{ inputs.fecha }}
     steps:
       - uses: actions/checkout@v4
         with:

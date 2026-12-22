@@ -96,6 +96,10 @@ def ahora() -> dt.datetime:
 
 
 def hoy() -> dt.date:
+    atrasada = os.environ.get("FECHA_ATRASADA", "").strip()
+    if os.environ.get("ATRASADO") == "true" and atrasada:
+        # Publicar ahora, en orden, una fila que se quedó sin salir en su día.
+        return dt.date.fromisoformat(atrasada)
     ensayo = os.environ.get("FECHA_ENSAYO", "").strip()
     if os.environ.get("ENSAYO") == "true" and ensayo:
         return dt.date.fromisoformat(ensayo)
